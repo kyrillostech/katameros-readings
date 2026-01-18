@@ -4,7 +4,7 @@
 
 ## 🌟 Features
 
-*   **Daily Readings:** Automatically fetches and displays readings for Vespers, Matins, and Divine Liturgy based on the current Coptic date.
+*   **Daily Readings:** Automatically fetches readings from the [Katameros API](https://katameros.app).
 *   **Smart Date Handling:** Shows both Gregorian and Coptic dates.
 *   **Elegant UI:** A modern "Glassmorphism" design with smooth animations and authentic aesthetics.
 *   **Navigation:** Easily switch between different services (Vespers, Matins, Liturgy).
@@ -15,7 +15,7 @@
 
 *   **HTML5 & CSS3** (Flexbox, Grid, CSS Variables)
 *   **Vanilla JavaScript** (ES6+)
-*   **Katameros API** (Integration)
+*   **Data Source:** Integration with [Katameros API](https://katameros.app)
 
 ## 🚀 Getting Started
 
