@@ -1,0 +1,480 @@
+/* 
+ * Katameros Pro - Modern & Professional Design System
+ * Theme: Premium Dark/Gold Aesthetic
+ */
+
+:root {
+    --primary-hue: 210;
+    /* Deep Blue base */
+    --gold-hue: 45;
+
+    /* Colors */
+    --bg-dark: #0f172a;
+    --bg-darker: #020617;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+
+    --accent-gold: hsl(var(--gold-hue), 80%, 60%);
+    --accent-gold-dim: hsl(var(--gold-hue), 60%, 40%);
+
+    --card-bg: rgba(30, 41, 59, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.1);
+
+    /* Typography */
+    --font-heading: 'Cairo', sans-serif;
+    --font-body: 'Cairo', sans-serif;
+
+    /* Spacing */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 1.5rem;
+    --spacing-lg: 2rem;
+
+    /* Animation */
+    --transition-fast: 0.2s ease;
+    --transition-smooth: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-dark);
+    background-image:
+        radial-gradient(at 0% 0%, rgba(56, 189, 248, 0.15) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(234, 179, 8, 0.1) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(56, 189, 248, 0.15) 0px, transparent 50%);
+    background-attachment: fixed;
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Container */
+.app-container {
+    max-width: 800px;
+    /* Optimal reading width */
+    margin: 0 auto;
+    padding: var(--spacing-sm);
+    padding-bottom: 80px;
+    /* Space for footer */
+}
+
+/* Glassmorphism Utilities */
+.glass-panel {
+    background: var(--card-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+}
+
+/* Header */
+.main-header {
+    padding: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+    position: relative;
+    overflow: hidden;
+    margin-top: var(--spacing-sm);
+}
+
+/* Decorative shimmer on header */
+.main-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg,
+            transparent,
+            rgba(255, 255, 255, 0.05),
+            transparent);
+    animation: shimmer 8s infinite;
+}
+
+@keyframes shimmer {
+    0% {
+        left: -100%;
+    }
+
+    20% {
+        left: 100%;
+    }
+
+    100% {
+        left: 100%;
+    }
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-md);
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.logo-icon {
+    font-size: 2.5rem;
+    color: var(--accent-gold);
+    text-shadow: 0 0 20px rgba(234, 179, 8, 0.4);
+}
+
+h1 {
+    font-size: 1.8rem;
+    font-weight: 800;
+    background: linear-gradient(to right, #fff, #94a3b8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1.2;
+}
+
+.subtitle {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+/* Date Card */
+.date-card {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-xs) var(--spacing-sm);
+}
+
+.date-info {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.coptic-date {
+    color: var(--accent-gold);
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.gregorian-date {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.calendar-icon {
+    font-size: 1.5rem;
+    color: var(--text-secondary);
+    opacity: 0.7;
+}
+
+/* Navigation */
+.readings-nav {
+    display: flex;
+    gap: var(--spacing-xs);
+    background: rgba(0, 0, 0, 0.2);
+    padding: 4px;
+    border-radius: 12px;
+    overflow-x: auto;
+    /* Handle small screens */
+}
+
+.nav-btn {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: var(--transition-fast);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.nav-btn:hover {
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.nav-btn.active {
+    background: var(--text-primary);
+    color: var(--bg-darker);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Readings Container */
+.readings-container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+/* Loading State */
+.loading-state {
+    text-align: center;
+    padding: var(--spacing-lg);
+    color: var(--text-secondary);
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    border-top-color: var(--accent-gold);
+    margin: 0 auto 1rem;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Reading Card */
+.reading-card {
+    padding: var(--spacing-md);
+    border-top: 4px solid var(--accent-gold);
+    /* Changed from border-left to top for better centering aesthetic */
+    border-left: none;
+    transition: transform var(--transition-smooth), box-shadow var(--transition-smooth);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.reading-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
+}
+
+.card-header {
+    display: flex;
+    flex-direction: column;
+    /* Stack badge and title */
+    justify-content: center;
+    align-items: center;
+    margin-bottom: var(--spacing-sm);
+    width: 100%;
+}
+
+.reading-type-badge {
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    color: var(--accent-gold);
+    font-weight: 700;
+    background: rgba(234, 179, 8, 0.1);
+    padding: 6px 12px;
+    border-radius: 20px;
+    /* Pillow shape */
+    margin-bottom: 0.5rem;
+}
+
+.reading-title {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin-top: 5px;
+    width: 100%;
+}
+
+.reading-reference {
+    display: flex;
+    justify-content: center;
+    /* Center the reference */
+    align-items: center;
+    gap: 8px;
+    color: var(--text-secondary);
+    font-size: 1rem;
+    margin-bottom: var(--spacing-md);
+    padding-bottom: var(--spacing-sm);
+    border-bottom: 1px solid var(--glass-border);
+    width: 100%;
+}
+
+/* Body Styling for Readings */
+.reading-body {
+    font-size: 1.3rem;
+    /* Slightly larger for easier reading */
+    line-height: 2.2;
+    color: #e2e8f0;
+    text-align: center;
+    /* Centered text */
+    width: 100%;
+    max-width: 95%;
+    /* Prevent edge hugging */
+}
+
+/* Verses Styling */
+.verse {
+    display: inline;
+}
+
+.verse-num {
+    color: var(--accent-gold-dim);
+    font-size: 0.75rem;
+    vertical-align: super;
+    margin-inline-end: 4px;
+    font-weight: bold;
+}
+
+/* Intro and Conclusion Styling */
+.reading-intro,
+.reading-conclusion {
+    color: var(--accent-gold);
+    font-style: italic;
+    font-size: 0.95rem;
+    margin: 1rem 0;
+    padding: 0.5rem;
+    text-align: center;
+    border-top: 1px dashed rgba(255, 255, 255, 0.1);
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+}
+
+.reading-intro {
+    margin-top: 0;
+}
+
+.reading-conclusion {
+    margin-bottom: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom: none;
+    margin-top: 1.5rem;
+}
+
+
+/* Special styling for Verse/Gospel intro */
+.reading-body h3 {
+    font-size: 1.1rem;
+    color: var(--accent-gold);
+    margin: 1.5rem 0 0.5rem;
+    text-align: center;
+}
+
+.card-footer {
+    margin-top: var(--spacing-md);
+    padding-top: var(--spacing-sm);
+    border-top: 1px solid var(--glass-border);
+    display: flex;
+    gap: var(--spacing-sm);
+    justify-content: flex-end;
+}
+
+.action-btn {
+    background: transparent;
+    border: 1px solid var(--glass-border);
+    color: var(--text-secondary);
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.85rem;
+    transition: var(--transition-fast);
+}
+
+.action-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-primary);
+}
+
+/* Animations */
+.fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+    opacity: 0;
+    transform: translateY(10px);
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Footer */
+.main-footer {
+    text-align: center;
+    padding: var(--spacing-lg) 0;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    border-top: 1px solid var(--glass-border);
+    margin-top: auto;
+}
+
+.brand {
+    color: var(--accent-gold);
+    font-weight: 700;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+    .header-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .logo-area {
+        justify-content: center;
+    }
+
+    .date-card {
+        width: 100%;
+        justify-content: center;
+        background: rgba(0, 0, 0, 0.2);
+    }
+
+    .reading-body {
+        font-size: 1.1rem;
+    }
+}
+/* Footer */
+.app-footer {
+    text-align: center;
+    padding: 2rem 0;
+    margin-top: 3rem;
+    font-family: 'Outfit', sans-serif;
+    color: rgba(255,255,255,0.6);
+    font-size: 0.9rem;
+    position: relative;
+    z-index: 10;
+}
+
+.author-link {
+    color: var(--primary-gold, #C6A868);
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+.author-link:hover {
+    color: #fff;
+    text-shadow: 0 0 5px var(--primary-gold, #C6A868);
+}

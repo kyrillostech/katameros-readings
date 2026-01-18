@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قطمارس - القراءات اليومية</title>
+
+    <!-- Google Fonts: Cairo for Arabic, Outfit for English -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Outfit:wght@300;400;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Header Section -->
+        <header class="main-header glass-panel">
+            <div class="header-content">
+                <div class="logo-area">
+                    <i class="fa-solid fa-cross logo-icon"></i>
+                    <div>
+                        <h1>قطمارس</h1>
+                        <p class="subtitle">القراءات اليومية للكنيسة القبطية الأرثوذكسية</p>
+                    </div>
+                </div>
+
+                <div class="date-card glass-card">
+                    <div class="date-info">
+                        <span id="coptic-date" class="coptic-date">...</span>
+                        <span id="gregorian-date" class="gregorian-date">...</span>
+                    </div>
+                    <div class="calendar-icon">
+                        <i class="fa-regular fa-calendar-alt"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Tabs -->
+            <nav class="readings-nav">
+                <button class="nav-btn active" data-tab="vespers">
+                    <i class="fa-solid fa-moon"></i> عشية
+                </button>
+                <button class="nav-btn" data-tab="matins">
+                    <i class="fa-solid fa-sun"></i> باكر
+                </button>
+                <button class="nav-btn" data-tab="liturgy">
+                    <i class="fa-solid fa-church"></i> القداس
+                </button>
+            </nav>
+        </header>
+
+        <!-- Main Content Area -->
+        <main id="readings-container" class="readings-container">
+            <!-- Loading State -->
+            <div class="loading-state">
+                <div class="spinner"></div>
+                <p>جاري تحميل القراءات...</p>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="main-footer app-footer">
+            <p>Made with ❤️ by <a href="https://eg.linkedin.com/in/kyrillosemad" target="_blank"
+                    class="author-link">Eng. Kyrillos Emad</a></p>
+        </footer>
+    </div>
+
+    <!-- Templates for different reading types -->
+    <template id="reading-card-template">
+        <article class="reading-card glass-panel fade-in">
+            <div class="card-header">
+                <span class="reading-type-badge"></span>
+                <h2 class="reading-title"></h2>
+            </div>
+            <div class="reading-reference">
+                <i class="fa-solid fa-book-open"></i>
+                <span class="ref-text"></span>
+            </div>
+            <div class="reading-body">
+                <!-- Content goes here -->
+            </div>
+            <div class="card-footer">
+                <button class="action-btn share-btn"><i class="fa-solid fa-share-nodes"></i> مشاركة</button>
+                <button class="action-btn copy-btn"><i class="fa-regular fa-copy"></i> نسخ</button>
+            </div>
+        </article>
+    </template>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
